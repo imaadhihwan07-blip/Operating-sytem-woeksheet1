@@ -94,9 +94,9 @@ jg invalid_range
 
 ### Testing
 
-Input: start `5`, end `10`
+Input: start `34`, end `60`
 
-Expected and actual sum: `45`
+Expected and actual sum: `1269`
 
 ## Task 3 – Makefile
 
@@ -107,7 +107,7 @@ The Makefile automates assembling and linking the programs.
 The default `all` target builds `task1`, `task1_2`, `task2_1`, `task2_2`, and `task2_3`. The `clean` target removes generated object files and executables.
 
 ### Testing
-The command `make -f Makefile` successfully assembled and linked all five programs. Linker warnings about `.note.GNU-stack` appeared, but the build completed.
+The command `make clean && make` successfully assembled and linked all five programs. Linker warnings about `.note.GNU-stack` appeared, but the build completed.
 
 ## Project Structure
 

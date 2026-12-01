@@ -25,8 +25,13 @@ task2_3: src/task2_3.asm src/asm_io.o src/driver.o
 	$(NASM) $(ASMFLAGS) src/task2_3.asm -o src/task2_3.o
 	$(CC) $(CFLAGS) src/driver.o src/task2_3.o src/asm_io.o -o src/task2_3
 
+src/asm_io.o: src/asm_io.asm src/asm_io.inc
+	$(NASM) $(ASMFLAGS) src/asm_io.asm -o src/asm_io.o
+
+src/driver.o: src/driver.c
+	$(CC) $(CFLAGS) -c src/driver.c -o src/driver.o
+
 clean:
 	rm -f src/*.o src/task1 src/task1_2 src/task2_1 src/task2_2 src/task2_3
 
 .PHONY: all clean
-
